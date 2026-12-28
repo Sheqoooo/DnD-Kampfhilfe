@@ -4,6 +4,8 @@ Neue Einträge stehen oben. Dieses Protokoll beschreibt Änderungen an der App; 
 
 ## 2026-12-28
 
+- **Messstrecke:** Statt pauschal fünf Feldern schlägt die Kalibrierung bei erkanntem Raster die Anzahl der markierten Felder vor. Ohne Erkennung startet sie mit einem Feld. Zu große berechnete Breiten werden mit einem Korrekturhinweis erklärt. In Chromium mit der Waldkarte über ein und fünf Felder sowie mit falscher und korrigierter Eingabe geprüft; alle 152 Tests bestanden.
+
 - **Kartenraster kalibrieren:** Neue Karten erhalten bei erkennbaren quadratischen Rasterlinien einen Vorschlag für Maßstab und Versatz. Neue und gespeicherte Bilder lassen sich mit zwei Kreuzungen, verschiebbaren Messpunkten und Pixelwerten ausrichten. Zoom und türkise Prüflinien helfen beim Abgleich. Figuren und Zeichnungen bleiben am bisherigen Platz.
 - **Geprüft:** 152 automatisierte Tests bestanden. In Chromium mit Maus und emulierter Touch-Eingabe eine Testkarte mit versetztem 40-Pixel-Raster hochgeladen, automatisch und manuell vermessen, gespeichert, neu geladen und nachjustiert.
 

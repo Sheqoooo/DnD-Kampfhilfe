@@ -33,7 +33,7 @@ Deutschsprachige DnD-Kampfhilfe mit interaktiver Karte, manueller oder nach Init
 **Raster kalibrieren:** Bei einem regelmäßigen quadratischen Raster versucht die App, Feldgröße und Versatz automatisch zu erkennen. Vergleiche die türkisen Prüflinien mit dem Bild, auch an den Rändern. Wenn sie nicht passen:
 
 1. Zwei Kreuzungen auf derselben waagerechten oder senkrechten Linie anklicken oder antippen. Je länger die Strecke, desto genauer die Messung. Mit **+** oder Mausrad zoomen und das Bild zum Verschieben ziehen.
-2. Unter **Felder dazwischen** die Zahl der Felder eintragen, z. B. 5 von der ersten bis zur sechsten Kreuzung. Die Messpunkte lassen sich verschieben. Ein weiterer Klick daneben startet eine neue Messung.
+2. Unter **Felder dazwischen** den Vorschlag prüfen: 1 für benachbarte Kreuzungen, 5 von der ersten bis zur sechsten. Bei erkanntem Raster berechnet die App die Anzahl aus der Strecke, sonst startet sie mit 1. Eigene Eingaben haben Vorrang, bis du **Zurücksetzen** oder **Auto-Vorschlag** wählst. Die Messpunkte lassen sich verschieben. Ein weiterer Klick daneben startet eine neue Messung.
 3. Bei Bedarf unter **Feinjustierung in Bildpixeln** Feldgröße und Versatz korrigieren. Die Prüflinien sind nur in der Vorschau sichtbar. Mit **Als Spielfeld übernehmen** speichern.
 
 Die Kalibrierung verschiebt und skaliert das Bild unter dem festen Spielfeldraster. Figuren und Zeichnungen bleiben an ihren Spielfeldpositionen. Die Bildbreite darf 1 bis 100 Felder betragen. Gedrehte Raster und Hexfelder werden nicht unterstützt.

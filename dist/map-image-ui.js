@@ -26,6 +26,7 @@ export function initMapImage({ getState, apply, toast, readImage = readMapImage,
     fit,
     initial,
     suggestion,
+    countEdited = false,
     busy = false;
   const preview = gridPreview($('#map-image-preview'), measure);
   const rounded = (n) => Number(n.toFixed(6));
@@ -64,21 +65,35 @@ export function initMapImage({ getState, apply, toast, readImage = readMapImage,
   }
   function choose(next, label) {
     preview.clear();
-    count.value = 5;
+    countEdited = false;
+    count.value = 1;
     update(next, label);
   }
   function measure(points) {
     if (points.length === 1) return invalid('Jetzt die zweite Kreuzung auf derselben Linie markieren.');
     try {
-      update(fitSpan(...points, Number(count.value)), 'Gemessen');
+      const autoCount = suggestion && !countEdited;
+      if (autoCount) {
+        const [a, b] = points;
+        const span = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+        count.value = Math.max(1, Math.round(span / suggestion.cell));
+      }
+      const measured = fitSpan(...points, Number(count.value));
+      const width = pending.w / measured.cell;
+      if (width > 100 + 1e-9)
+        return invalid(`Das ergibt rund ${Math.round(width)} Felder Breite (maximal 100). Bei benachbarten Kreuzungen „Felder dazwischen“ auf 1 setzen oder eine längere Strecke messen.`);
+      update(measured, autoCount ? `Gemessen · Vorschlag für „Felder dazwischen“: ${count.value}` : 'Gemessen');
     } catch (error) {
       invalid(error.message);
     }
   }
-  count.oninput = () => preview.measure();
+  count.oninput = () => {
+    countEdited = true;
+    preview.measure();
+  };
   function manual(next, source) {
     preview.clear();
-    if (!Number.isInteger(Number(count.value)) || Number(count.value) < 1) count.value = 5;
+    if (!Number.isInteger(Number(count.value)) || Number(count.value) < 1) count.value = 1;
     update(next, 'Manuell eingestellt', source);
   }
   columns.oninput = () => manual({ ...fit, cell: pending.w / Number(columns.value) }, columns);
