@@ -17,6 +17,12 @@ Deutschsprachige DnD-Kampfhilfe mit interaktiver Karte, manueller oder nach Init
 - Runden verfolgen und Beteiligte einzeln oder über **Alle entfernen** oben in der Zugfolge gemeinsam entfernen. Die Sammelaktion fragt zur Bestätigung nach und erfasst auch ausgeblendete Figuren; sie gilt ebenso für die gerade bearbeitete Vorbereitung. Karte, Runde, gespeicherte Charaktere und Gegnervorlagen bleiben erhalten. **Rückgängig** stellt alle Beteiligten samt HP, Positionen und Zugfolge in einem Schritt wieder her.
 - Frühere Kämpfe über den Kampfverlauf wieder öffnen. Der aktuelle Stand der gespeicherten Helden wird dabei nicht zurückgesetzt.
 
+## Kampfansicht auf dem Laptop
+
+Ab 901 Pixeln Fensterbreite öffnet **Kampfansicht** oben neben „Neuer Kampf“ oder direkt am Kampffeld die Karte mit Zugfolge im ganzen Browserfenster. **Zur Übersicht** bringt dich an die bisherige Stelle zurück. Auch **Esc** beendet die Ansicht, sofern kein Dialog, keine Auswahl oder Bearbeitung Vorrang hat. Zoom und Kartenausschnitt bleiben erhalten.
+
+Die Zugfolge scrollt unabhängig von der Karte und zeigt nach **Nächster Zug** die aktive Figur. Für mehr Kartenbreite **Zugfolge ausblenden** wählen – der Zugwechsel bleibt oben erreichbar. Auf breiten Karten stehen die Zeichenwerkzeuge rechts, sonst unten. Die Zeichenoptionen befinden sich in der Kopfleiste des Kampffelds.
+
 ## Interaktives Kampffeld
 
 - Wände, rechteckige und runde Räume, Türen und Freihandformen zeichnen. Linien werden geglättet, geschlossene einfache Formen erkannt und passende Gebäude verbunden.

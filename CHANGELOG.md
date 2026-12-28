@@ -4,6 +4,9 @@ Neue Einträge stehen oben. Dieses Protokoll beschreibt Änderungen an der App; 
 
 ## 2026-12-28
 
+- **Mehr Platz auf dem Laptop:** Das Kampffeld nutzt die seitlichen Ränder. Die neue Kampfansicht blendet die übrige Seite aus. Kompaktere Figurenkarten, größere HP- und Zeichenknöpfe sowie besser lesbare Figurennamen erleichtern die Bedienung. Die Zugfolge scrollt beim Zugwechsel zur aktiven Figur, ohne die Karte zu verschieben.
+- **Prüfung:** 152 Tests bestanden. In Chromium bei 1280 × 700 Fenstergröße mit offener Zugfolge 936 × 558 statt 677 × 494 Pixel Kartenfläche gemessen. Wechsel zwischen Übersicht und Kampfansicht, HP-Korrektur, Zugwechsel, Zoom, Dialoge und Größenwechsel bis zur Mobilansicht geprüft.
+
 - **Messstrecke:** Statt pauschal fünf Feldern schlägt die Kalibrierung bei erkanntem Raster die Anzahl der markierten Felder vor. Ohne Erkennung startet sie mit einem Feld. Zu große berechnete Breiten werden mit einem Korrekturhinweis erklärt. In Chromium mit der Waldkarte über ein und fünf Felder sowie mit falscher und korrigierter Eingabe geprüft; alle 152 Tests bestanden.
 
 - **Kartenraster kalibrieren:** Neue Karten erhalten bei erkennbaren quadratischen Rasterlinien einen Vorschlag für Maßstab und Versatz. Neue und gespeicherte Bilder lassen sich mit zwei Kreuzungen, verschiebbaren Messpunkten und Pixelwerten ausrichten. Zoom und türkise Prüflinien helfen beim Abgleich. Figuren und Zeichnungen bleiben am bisherigen Platz.

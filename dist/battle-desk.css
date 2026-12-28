@@ -1,0 +1,74 @@
+/* Use the decorative margins for play, without stretching the libraries. */
+@media (max-width:900px){
+ #battle-focus,#open-battle-focus{display:none}
+}
+@media (min-width:901px){
+ .workspace.parchment{
+  align-self:center;width:min(1800px,calc(100vw - 56px));height:clamp(600px,calc(100dvh - 16px),1080px);
+  grid-template-rows:auto minmax(0,1fr);border-width:15px;border-image-width:15px;
+ }
+ .workspace.parchment:not(.order-collapsed){grid-template-columns:clamp(288px,22vw,340px) minmax(0,1fr)}
+ .combat-view-bar{gap:10px;padding:4px 10px 7px;flex-wrap:nowrap}
+ .combat-view-bar button{font-size:14px;min-height:38px;white-space:nowrap}
+ #compact-turn-hint{font-size:15px;min-width:0;overflow-wrap:anywhere;line-height:1.3;max-height:3.9em;overflow:auto}
+ .combat-view-bar .map-footer{margin:0;gap:12px;flex-wrap:nowrap}
+ .combat-view-bar .map-footer label{font-size:13px!important;white-space:nowrap}
+ .combat-view-bar .map-footer select{padding-block:4px!important}
+ .workspace>.map-panel{display:flex;flex-direction:column;min-height:0;padding:7px 5px 3px 9px}
+ .workspace .map-controls{margin-bottom:6px;gap:5px}
+ .workspace .map-controls :is(#open-map-image,#multi-select,#clear-map,#house-generator,#toggle-door){font-size:13px;min-height:38px}
+ .map-controls .map-zoom-actions button,.map-controls .selection-actions .text-button,.map-help>summary{min-width:38px;min-height:38px}
+ .map-controls .map-zoom-actions output,.map-controls .snap-control{font-size:14px}
+ .workspace .map-stage{flex:1;height:auto;min-height:0;border-width:11px;border-image-width:11px;container-type:size}
+ .workspace .drawing-toolbar{gap:4px;bottom:8px;padding:2px;border-width:8px;border-image-width:8px}
+ .workspace .drawing-toolbar button:has(>.ui-icon){width:42px;min-width:42px;height:42px;min-height:42px}
+ .workspace .drawing-toolbar .ui-icon{width:22px;height:22px}
+ .workspace .map-key{font-size:12px;bottom:12px;right:12px}
+ @container (min-aspect-ratio: 3/2) and (min-height:510px){
+  .workspace .drawing-toolbar{flex-direction:column;flex-wrap:nowrap;right:8px;left:auto;top:50%;bottom:auto;transform:translateY(-50%)}
+  .workspace .drawing-toolbar .toolbar-divider{display:none}
+ }
+ @container (max-aspect-ratio: 3/2) and (max-width:740px){
+  .workspace .map-key{display:none}
+ }
+ /* Only the list needs to scroll. Keep turn and HP actions within reach. */
+ .workspace>.initiative-panel{min-height:0;padding:6px 9px 4px 5px}
+ .workspace .panel-heading .eyebrow,.workspace .hp-controls>span{display:none}
+ .workspace .panel-heading h2{margin:0;font-size:19px}
+ .workspace .round-bar{margin:5px 0;padding:3px 0;font-size:14px}
+ .workspace :is(#open-initiative,#open-order-editor){min-height:36px;border-width:6px;border-image-width:6px;font-size:14px;padding-block:2px}
+ .workspace .order-status{gap:2px;margin-bottom:4px;text-align:center}
+ .workspace .combatant-list{flex:1;min-height:0;max-height:none;gap:6px;overscroll-behavior:contain}
+ .workspace .combatant-top{grid-template-columns:32px 42px minmax(0,1fr) 56px;gap:4px}
+ .workspace .combatant-top .person-details{grid-column:3;grid-row:1;min-width:0;overflow-wrap:anywhere}
+ .workspace .combatant .initiative-number strong{font-size:17px}
+ .workspace .combatant-top .combatant-actions{grid-column:4}
+ .workspace .person-name{font-size:16px}
+ .workspace .hp-row{margin-top:3px}
+ .workspace .hp-number,.workspace .hp-number small{font-size:14px}
+ .workspace .hp-controls{margin-top:4px;justify-content:center;gap:6px}
+ .workspace .hp-controls button,.workspace .hp-controls input{height:38px;min-height:38px;width:62px;max-width:none;flex:1;border-width:6px;border-image-width:6px}
+ .workspace .turn-footer{display:flex;align-items:center;margin-top:5px;padding-top:5px;gap:6px}
+ .workspace .turn-footer .primary{flex:1;min-height:44px;font-size:16px}
+ .workspace .turn-footer .undo-button{margin:0;min-height:40px}
+ body:not(.is-preparing) .workspace #turn-hint{display:none}
+ /* Distraction-free view, keeping dialogs and notifications outside the panel. */
+ body.fantasy-desk.battle-focus{padding:0}
+ .battle-focus :is(.desk-decor,.topbar,.page-footer),.battle-focus main>:not(.workspace){display:none}
+ .battle-focus .app-shell{max-width:none}
+ .battle-focus main{padding:0}
+ .battle-focus .workspace.parchment{width:100%;height:max(560px,100dvh);border-width:10px;border-image-width:10px;filter:none}
+ .battle-focus .workspace.parchment::before{content:none}
+}
+@media (min-width:901px) and (max-width:1050px){
+ .combat-view-bar{flex-wrap:wrap}
+ .combat-view-bar .map-footer{order:1}
+ .combat-view-bar #compact-turn-hint{min-width:140px}
+}
+@media (min-width:901px) and (max-width:1250px){
+ .combat-view-bar h2,.workspace .map-key{display:none}
+ .combat-view-bar{gap:6px}
+ .combat-view-bar .map-footer{gap:6px}
+ .combat-view-bar button,.combat-view-bar .map-footer label{font-size:12px!important}
+ .workspace.parchment{width:calc(100vw - 24px)}
+}

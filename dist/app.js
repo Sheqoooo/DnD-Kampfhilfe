@@ -94,7 +94,7 @@ function renderMap(){
   visual.append(svgEl('circle',{r:27,fill:'transparent'}));
   const content=svgEl('foreignObject',{x:-40,y:-40,width:80,height:80,'pointer-events':'none','aria-hidden':'true'});
   const wrapper=document.createElement('div');wrapper.setAttribute('xmlns','http://www.w3.org/1999/xhtml');wrapper.className='map-token-content';wrapper.innerHTML=tokenMarkup(p,{active,decorative:true});content.append(wrapper);visual.append(content);g.append(visual);
-  if(view.zoom>=.6){const name=svgEl('text',{y:38*markerScale,'text-anchor':'middle',fill:'#49301a','font-size':10*markerScale,'font-weight':600,'paint-order':'stroke',stroke:'#e8d7ad','stroke-width':3,'pointer-events':'none','aria-hidden':'true'});name.textContent=participantName(p);g.append(name);}
+  if(view.zoom>=.6){const labelSize=compactOrderQuery.matches?10*markerScale:Math.max(10,12/screenScale);const name=svgEl('text',{y:28*markerScale+labelSize,'text-anchor':'middle',fill:'#49301a','font-size':labelSize,'font-weight':600,'paint-order':'stroke',stroke:'#e8d7ad','stroke-width':3,'pointer-events':'none','aria-hidden':'true'});name.textContent=participantName(p);g.append(name);}
   tokens.append(g);
  }
  $('#map-empty').hidden=!!(state.people.some(p=>!p.mapHidden)||state.shapes.some(isMapShapeVisible)||state.background);$('#map-empty>span').textContent='Dein Spielfeld ist leer.';$('#map-empty small').textContent=state.people.some(p=>p.mapHidden)?'Zeichne etwas oder hole deine Figuren über „Figuren anzeigen“ zurück.':'Zeichne einen Raum oder füge Beteiligte hinzu.';$('#show-map-figures').hidden=!state.people.some(p=>p.mapHidden);$('#clear-map').disabled=!state.background&&!state.shapes.length&&!state.people.some(p=>!p.mapHidden);renderHandles();
@@ -123,7 +123,20 @@ $('#remove-all-form').onsubmit=e=>{
 function openParticipant(id=null){editId=id;let p=state.people.find(p=>p.id===id);if(p?.characterId&&campaign.characters.some(c=>c.id===p.characterId)){openCharacter(p.characterId,{local:isPreparing(campaign)});return;}$('#participant-form').reset();$('#dialog-title').textContent=p?'Beteiligten bearbeiten':'Wer zieht in den Kampf?';$('#p-name').value=p?.name??'';$('#p-hp').value=p?.max??12;$('#p-init').value=p&&hasInitiative(p)?p.init:'';document.querySelector(`input[name="kind"][value="${p?.kind??'enemy'}"]`).checked=true;$('#quantity-label').hidden=!!p;$('#submit-participant').textContent=p?'Änderungen speichern':'Zum Kampf hinzufügen ＋';$('#remove-person')?.remove();if(p){let b=document.createElement('button');b.type='button';b.className='text-button';b.id='remove-person';b.textContent='Aus dem Kampf entfernen';b.style.marginTop='15px';b.onclick=()=>{removeFromCurrentEncounter(id);$('#participant-dialog').close();};$('#participant-form').append(b);}$('#participant-dialog').showModal();$('#p-name').focus();}
 $('#participant-form').onsubmit=e=>{e.preventDefault();let name=$('#p-name').value.trim();if(!name){$('#p-name').setCustomValidity('Bitte einen Namen eingeben.');$('#p-name').reportValidity();return;}let max=+$('#p-hp').value,init=$('#p-init').value.trim()===''?0:Number($('#p-init').value),initiativeSet=$('#p-init').value.trim()!=='',previous=state.people.find(p=>p.id===editId),initiativeChanged=!!previous&&(hasInitiative(previous)!==initiativeSet||initiativeSet&&previous.init!==init),count=editId?1:+$('#p-count').value,kind=document.querySelector('input[name=kind]:checked').value;if(state.people.length+(!editId?count:0)>100){toast('Maximal 100 Beteiligte pro Kampf.');return;}participantChange(()=>{if(editId){let p=state.people.find(p=>p.id===editId);Object.assign(p,{name,kind,max,hp:Math.min(p.hp,max),init,initiativeSet});if(state.started===false)state.active=order(state.people)[0]?.id??null;}else{for(let i=0;i<count;i++){const n=state.people.length;const added={id:uid(),name:count>1?`${name.slice(0,46)} ${i+1}`:name,kind,max,hp:max,init,initiativeSet,turnPosition:n,x:75+(n%18)*50,y:75+(Math.floor(n/18)%12)*50};if(kind==='ally'){const character=characterFrom(added,uid());campaign.characters.push(character);added.characterId=character.id;for(const f of HERO_FIELDS)added[f]=character[f];}state.people.push(added);}if(!state.active||state.started===false)state.active=order(state.people)[0].id;}if(editId&&initiativeChanged)insertByInitiative(state,[editId]);if(kind==='enemy')rememberEnemy(campaign,{name,max,init},uid);state.demo=false;});$('#participant-dialog').close();toast(editId?'Änderungen gespeichert.':`${count===1?name:count+' Beteiligte'} hinzugefügt.`);};$('#p-name').oninput=()=>$('#p-name').setCustomValidity('');$('#add').onclick=()=>openParticipant();
 $('#combatant-list').onclick=e=>{let b=e.target.closest('[data-action]');if(!b)return;let card=b.closest('[data-person]'),p=state.people.find(p=>p.id===card.dataset.person);if(b.dataset.action==='move-up'||b.dataset.action==='move-down'){movePerson(p.id,b.dataset.action==='move-up'?-1:1);return;}if(b.dataset.action==='position'){combatEditUI.openOrder(p.id);return;}if(b.dataset.action==='hp-set'){combatEditUI.openHp(p.id);return;}if(b.dataset.action==='hp-revert'){try{mutate(()=>hpCorrections.revert(state,p.id),{trackHp:false});toast(participantName(p)+': HP-Änderung zurückgenommen.');}catch(error){toast(error.message);}return;}if(b.dataset.action==='edit'){openParticipant(p.id);return;}if(b.dataset.action==='remove'){removeFromCurrentEncounter(p.id);return;}let amount=+card.querySelector('input').value;if(!Number.isInteger(amount)||amount<1||amount>9999){toast('Bitte einen HP-Betrag von 1 bis 9999 eingeben.');return;}mutate(()=>p.hp=clamp(p.hp+(b.dataset.action==='heal'?amount:-amount),0,p.max));toast(`${participantName(p)}: ${p.hp} / ${p.max} HP`);};
-$('#encounter-title').onchange=e=>mutate(()=>{state.title=e.target.value.trim()||'Ein neues Abenteuer';state.demo=false;});$('#next-turn').onclick=()=>{if(!isPreparing(campaign))mutate(()=>{state.started=true;advance(state);});};function undoAction(){if(gesture)return;const previous=undoChange(history,future,snapshot());if(!previous)return;({state,campaign}=previous);hpCorrections.clear();clearSelection();drawAnchor=null;$('#draft').replaceChildren();persist();render();toast('Letzte Änderung zurückgenommen.');}
+$('#encounter-title').onchange=e=>mutate(()=>{state.title=e.target.value.trim()||'Ein neues Abenteuer';state.demo=false;});$('#next-turn').onclick=()=>{
+ if(isPreparing(campaign))return;
+ mutate(()=>{state.started=true;advance(state);});
+ revealActiveTurn();
+};
+function revealActiveTurn(){
+ if(orderCollapsed||compactOrderQuery.matches)return;
+ const list=$('#combatant-list'),card=list.querySelector('.active');
+ if(!card)return;
+ const bounds=list.getBoundingClientRect(),row=card.getBoundingClientRect();
+ if(row.top<bounds.top)list.scrollTop+=row.top-bounds.top-3;
+ else if(row.bottom>bounds.bottom)list.scrollTop+=row.bottom-bounds.bottom+3;
+}
+function undoAction(){if(gesture)return;const previous=undoChange(history,future,snapshot());if(!previous)return;({state,campaign}=previous);hpCorrections.clear();clearSelection();drawAnchor=null;$('#draft').replaceChildren();persist();render();toast('Letzte Änderung zurückgenommen.');}
 function redoAction(){if(gesture)return;const next=redoChange(history,future,snapshot());if(!next)return;({state,campaign}=next);hpCorrections.clear();clearSelection();persist();render();toast('Änderung wiederhergestellt.');}
 $('#undo').onclick=$('#map-undo').onclick=undoAction;$('#map-redo').onclick=redoAction;$('#new-encounter').onclick=()=>openNewEncounter();function openClearBoard(){if(gesture||(!state.background&&!state.shapes.length&&!state.people.some(p=>!p.mapHidden)))return;$('#clear-map-figures').checked=true;$('#clear-map-dialog').showModal();}
 $('#clear-map').onclick=openClearBoard;
@@ -158,9 +171,39 @@ $('#map').addEventListener('gesturechange',e=>{e.preventDefault();if(gesture||sa
 $('#map').addEventListener('gestureend',e=>{e.preventDefault();safariPinchScale=null;},{passive:false});
 function updateOrderPanel(){const workspace=document.querySelector('.workspace');workspace.classList.toggle('order-collapsed',orderCollapsed);$('#initiative-panel').hidden=orderCollapsed;$('#toggle-order').setAttribute('aria-expanded',String(!orderCollapsed));$('#toggle-order').textContent=orderCollapsed?'Zugfolge zeigen':'Zugfolge ausblenden';$('#next-turn-compact').hidden=!orderCollapsed;}
 compactOrderQuery.addEventListener('change',()=>{if(!orderPanelTouched){orderCollapsed=compactOrderQuery.matches;updateOrderPanel();renderView();}});
-$('#toggle-order').onclick=()=>{orderPanelTouched=true;orderCollapsed=!orderCollapsed;updateOrderPanel();renderView();};
+$('#toggle-order').onclick=()=>{orderPanelTouched=true;orderCollapsed=!orderCollapsed;updateOrderPanel();renderView();revealActiveTurn();};
 $('#next-turn-compact').onclick=()=>$('#next-turn').click();
 new ResizeObserver(()=>queueCameraRender()).observe($('#map-stage'));
+
+// Change only the layout: keep the current camera, selection and battle intact.
+const focusButton=$('#battle-focus'),focusShortcut=$('#open-battle-focus');
+let focusOrigin=null;
+function setBattleFocus(active){
+ if(active===!!focusOrigin)return;
+ const origin=focusOrigin;
+ focusOrigin=active?{button:document.activeElement===focusShortcut?focusShortcut:focusButton,scroll:window.scrollY}:null;
+ document.body.classList.toggle('battle-focus',active);
+ focusButton.setAttribute('aria-pressed',String(active));
+ focusButton.textContent=active?'Zur Übersicht':'Kampfansicht';
+ (active?focusButton:origin.button).focus({preventScroll:true});
+ window.scrollTo({top:active?0:origin.scroll,behavior:'instant'});
+ if(active)revealActiveTurn();
+}
+focusShortcut.onclick=()=>setBattleFocus(true);
+focusButton.onclick=()=>setBattleFocus(!focusOrigin);
+function arrangeBattleDesk(){
+ const tools=$('.map-footer');
+ if(compactOrderQuery.matches){setBattleFocus(false);$('.map-panel').append(tools);}
+ else focusButton.before(tools);
+}
+compactOrderQuery.addEventListener('change',arrangeBattleDesk);
+arrangeBattleDesk();
+document.addEventListener('keydown',e=>{
+ if(!focusOrigin||e.key!=='Escape'||e.repeat||e.defaultPrevented||$('dialog[open]'))return;
+ if(gesture||drawAnchor||pendingAnnex||tool==='house'||selectedIds.size||orderPointer||orderPreview)return;
+ if($('.map-help[open]')){$('.map-help').open=false;return;}
+ setBattleFocus(false);
+});
 $('#map').oncontextmenu=e=>{if(tool==='pan')e.preventDefault();};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.closest?.('#map-stage')&&!e.target.closest('button')){e.preventDefault();spaceHeld=true;$('#map').style.cursor='grab';}});
 document.addEventListener('keyup',e=>{if(e.code==='Space'){spaceHeld=false;$('#map').style.cursor=tool==='pan'||tool==='select'?'grab':'crosshair';}});
