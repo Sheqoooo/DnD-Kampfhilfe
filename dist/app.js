@@ -1,4 +1,4 @@
-import{initMapImage}from'./map-image-ui.js?v=image-map-1';
+import{initMapImage}from'./map-image-ui.js?v=grid-fit-1';
 import{HpCorrections}from'./combat-edit.js?v=quick-combat-1';
 import{initCombatEdit}from'./combat-edit-ui.js?v=quick-combat-1';
 import{hasInitiative,insertByInitiative}from'./initiative.js?v=quick-combat-1';

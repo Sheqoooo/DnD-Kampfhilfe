@@ -45,12 +45,12 @@ function ui({readImage=async()=>image,apply}={}){
  const nodes=new Map(),state={id:'battle'},calls=[];
  const get=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:false,disabled:false,open:false,checked:false,textContent:'',showModal(){this.open=true},close(){this.open=false;this.onclose?.()},addEventListener(event,fn){this['on'+event]=fn},removeAttribute(name){delete this[name]}});return nodes.get(id);};
  const original=globalThis.document;globalThis.document={querySelector:get};
- try{initMapImage({getState:()=>state,apply:apply??(b=>{calls.push(b);state.background=b}),toast:()=>{},readImage});}finally{globalThis.document=original;}
+ try{initMapImage({getState:()=>state,apply:apply??(b=>{calls.push(b);state.background=b}),toast:()=>{},prepareImage:async()=>({img:{naturalWidth:image.w,naturalHeight:image.h}}),readImage});}finally{globalThis.document=original;}
  return{get,state,calls,open:()=>get('#open-map-image').onclick(),choose:()=>get('#map-image-file').onchange({target:{files:[{}]}}),submit:()=>get('#map-image-form').onsubmit({preventDefault(){}})};
 }
 test('upload dialog is a preview until confirmed, cancellation leaves the battle intact and errors keep dialog open',async()=>{
  const u=ui();u.open();assert.ok(u.get('#map-image-apply').disabled);await u.choose();assert.equal(u.calls.length,0);u.get('#map-image-dialog').close();assert.equal(u.state.background,undefined);
- u.open();await u.choose();u.get('#map-image-columns').value=30;u.get('#map-image-grid').checked=false;u.submit();assert.equal(u.calls.length,1);assert.equal(u.state.background.w,1500);assert.equal(u.state.background.showGrid,false);assert.equal(u.get('#map-image-dialog').open,false);
+ u.open();await u.choose();u.get('#map-image-columns').value=30;u.get('#map-image-columns').oninput();u.get('#map-image-grid').checked=false;u.submit();assert.equal(u.calls.length,1);assert.equal(u.state.background.w,1500);assert.equal(u.state.background.showGrid,false);assert.equal(u.get('#map-image-dialog').open,false);
  u.open();u.get('#map-image-remove').onclick();assert.equal(u.calls.at(-1),undefined);
  const fail=ui({apply:()=>{throw Error('Speicher voll')}});fail.open();await fail.choose();fail.submit();assert.equal(fail.get('#map-image-dialog').open,true);assert.equal(fail.get('#map-image-status').textContent,'Speicher voll');
 });

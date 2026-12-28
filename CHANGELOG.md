@@ -2,6 +2,11 @@
 
 Neue Einträge stehen oben. Dieses Protokoll beschreibt Änderungen an der App; die Git-Historie enthält die einzelnen Codeänderungen. Frühere Arbeiten sind hier nachträglich zusammengefasst. Ausführliche technische Prüfergebnisse stehen in [dist/DESIGN.md](dist/DESIGN.md).
 
+## 2026-12-28
+
+- **Kartenraster kalibrieren:** Neue Karten erhalten bei erkennbaren quadratischen Rasterlinien einen Vorschlag für Maßstab und Versatz. Neue und gespeicherte Bilder lassen sich mit zwei Kreuzungen, verschiebbaren Messpunkten und Pixelwerten ausrichten. Zoom und türkise Prüflinien helfen beim Abgleich. Figuren und Zeichnungen bleiben am bisherigen Platz.
+- **Geprüft:** 152 automatisierte Tests bestanden. In Chromium mit Maus und emulierter Touch-Eingabe eine Testkarte mit versetztem 40-Pixel-Raster hochgeladen, automatisch und manuell vermessen, gespeichert, neu geladen und nachjustiert.
+
 ## 2026-11-22
 
 ### Eigene Bilder als Spielfeld verwenden
